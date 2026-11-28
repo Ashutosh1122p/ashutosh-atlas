@@ -19,18 +19,12 @@ export default function Hero() {
   aria-hidden="true"
 />
       <motion.div
-        className="hero-content"
+        className="hero-content container"
         initial="hidden"
         animate="visible"
         transition={{
           staggerChildren: 0.16,
           delayChildren: 0.2,
-        }}
-        style={{
-          position: "relative",
-          zIndex: 2,
-          width: "100%",
-          maxWidth: "1100px",
         }}
       >
         <motion.div

@@ -97,7 +97,7 @@ export default function FeaturedProject() {
               ))}
             </div>
 
-            {project.github ? (
+            {project.github && /^https?:\/\//i.test(project.github) ? (
               <a
                 className="text-link"
                 href={project.github}
@@ -107,7 +107,9 @@ export default function FeaturedProject() {
                 Explore on GitHub <ArrowUpRight size={16} />
               </a>
             ) : (
-              <span className="text-link">Currently in Development</span>
+              <span className="text-link project-status-note">
+                {project.github || "Currently in Development"}
+              </span>
             )}
           </motion.article>
         ))}

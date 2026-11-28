@@ -11,9 +11,9 @@ import Footer from "@/components/landing/Footer";
 export default function Home() {
   return (
     <main className="atlas-shell">
+      <Navbar />
+      <Hero />
       <div className="container">
-        <Navbar />
-        <Hero />
         <About />
         <Skills />
         <FeaturedProject />
