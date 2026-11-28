@@ -60,10 +60,6 @@ export default function Contact() {
         >
           <Code2 size={17} /> GitHub
         </a>
-        <a href="tel:+919198569751">
-          <Phone size={17} /> +91 9198569751
-        </a>
-
         <a
           href="https://mail.google.com/mail/?view=cm&fs=1&to=ashut1122p@gmail.com"
           target="_blank"
