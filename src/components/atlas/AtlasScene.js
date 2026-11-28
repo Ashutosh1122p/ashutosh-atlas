@@ -55,15 +55,18 @@ function computePlanetFraming(width, height) {
   const isPortraitOrNarrow = width < 900 || aspect < 1.15;
 
   if (isPortraitOrNarrow) {
+    // For narrow portrait screens, position the planet lower (less negative Y) so it stays within the visible Hero area.
+    // Use a gentler upward offset compared to the previous -0.32/-0.34 factor.
     const horizontalMargin = width <= 420 ? 0.1 : 0.18;
     const maxScaleX = Math.max(0.28, (halfW - horizontalMargin) / PLANET_OUTER_RADIUS);
     const maxScaleY = Math.max(0.28, (halfH - 0.25) / PLANET_RING_RADIUS);
     const maxScale = width <= 480 ? 0.62 : 0.72;
     const scale = Math.min(maxScale, maxScaleX, maxScaleY);
-    const posY = width <= 480 ? -halfH * 0.32 : -halfH * 0.34;
-
+    // Apply a reduced upward offset (bring planet down) – 0.20 of half height instead of ~0.33.
+    const posY = width <= 480 ? -halfH * 0.20 : -halfH * 0.22;
     return { position: [0, posY, 0], scale };
   }
+
 
   const posX = Math.min(2.4, halfW * 0.4);
   const edgeMargin = 0.2;
