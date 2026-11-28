@@ -55,16 +55,19 @@ function computePlanetFraming(width, height) {
   const isPortraitOrNarrow = width < 900 || aspect < 1.15;
 
   if (isPortraitOrNarrow) {
-    // For narrow portrait screens, position the planet lower (less negative Y) so it stays within the visible Hero area.
-    // Use a gentler upward offset compared to the previous -0.32/-0.34 factor.
+    // Mobile narrow portrait screens – keep planet lower and shift right for phone widths.
     const horizontalMargin = width <= 420 ? 0.1 : 0.18;
-    const maxScaleX = Math.max(0.28, (halfW - horizontalMargin) / PLANET_OUTER_RADIUS);
-    const maxScaleY = Math.max(0.28, (halfH - 0.25) / PLANET_RING_RADIUS);
-    const maxScale = width <= 480 ? 0.62 : 0.72;
-    const scale = Math.min(maxScale, maxScaleX, maxScaleY);
-    // Apply a reduced upward offset (bring planet down) – 0.20 of half height instead of ~0.33.
-    const posY = width <= 480 ? -halfH * 0.20 : -halfH * 0.22;
-    return { position: [0, posY, 0], scale };
+    // Apply X offset only on phone widths (≤640px)
+    const posX = 0;
+    // Adjust available width for scaling after applying X offset
+    const availableHalfW = halfW - Math.abs(posX);
+    const maxScaleX = (availableHalfW - horizontalMargin) / PLANET_OUTER_RADIUS;
+    const maxScaleY = (halfH - 0.25) / PLANET_RING_RADIUS;
+    const scale = Math.min(maxScaleX, maxScaleY);
+    // Vertical positioning with margin
+    const verticalMargin = halfH * 0.12;
+    const posY = -(halfH - verticalMargin - PLANET_OUTER_RADIUS);
+    return { position: [posX, posY, 0], scale };
   }
 
 

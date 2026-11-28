@@ -14,10 +14,10 @@ export default function Hero() {
     <section className="hero cinematic-hero" id="about">
       <AtlasScene />
 
-<div
-  className="hero-overlay"
-  aria-hidden="true"
-/>
+      <div
+        className="hero-overlay"
+        aria-hidden="true"
+      />
       <motion.div
         className="hero-content container"
         initial="hidden"

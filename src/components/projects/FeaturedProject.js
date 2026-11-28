@@ -10,7 +10,7 @@ const projects = [
     category: "RAILWAY INTELLIGENCE",
     description:
       "An intelligent railway block and mega-block planning platform designed to support safer and more efficient railway maintenance planning.",
-    technologies: ["React","Python", "FastAPI", "MySQL", "Optimization"],
+    technologies: ["React", "Python", "FastAPI", "MySQL", "Optimization"],
     accent: "emerald",
     github: "Available soon.Working on it",
   },
